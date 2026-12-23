@@ -1,4 +1,5 @@
 """Simulations that check the toolkit behaves as statistics says it should."""
+
 import numpy as np
 from scipy.stats import norm
 

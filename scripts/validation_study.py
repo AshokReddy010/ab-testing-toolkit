@@ -5,6 +5,7 @@ toolkit would show up here as a number that is off.
 
     python scripts/validation_study.py
 """
+
 import sys
 from pathlib import Path
 
@@ -25,10 +26,21 @@ FIGURES = Path("reports/figures")
 
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans", "font.size": 11, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
-        "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
-        "figure.dpi": 150, "savefig.bbox": "tight", "savefig.facecolor": "white",
+        "font.family": "DejaVu Sans",
+        "font.size": 11,
+        "axes.edgecolor": GRID,
+        "axes.labelcolor": MUTED,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "grid.color": GRID,
+        "grid.linewidth": 0.8,
+        "axes.axisbelow": True,
+        "figure.dpi": 150,
+        "savefig.bbox": "tight",
+        "savefig.facecolor": "white",
     }
 )
 
@@ -98,13 +110,19 @@ def main():
     ax.text(21.0, naive[-1] * 100 - 0.4, "Stop at the\nfirst win", color=INK, va="center", fontsize=10)
     ax.text(21.0, fixed[-1] * 100 + 0.2, "Corrected\nthreshold", color=INK, va="center", fontsize=10)
     for k, v in zip(looks, naive, strict=True):
-        ax.annotate(f"{v:.0%}", (k, v * 100), textcoords="offset points", xytext=(-4, 9), ha="center", color=INK, fontsize=10)
+        ax.annotate(
+            f"{v:.0%}", (k, v * 100), textcoords="offset points", xytext=(-4, 9), ha="center", color=INK, fontsize=10
+        )
     ax.set_xticks(looks)
     ax.set_xlim(0, 24.5)
     ax.set_ylim(0, max(naive) * 100 + 5)
     ax.set_xlabel("Times the result is checked during the test")
     ax.set_ylabel("False positive rate (%)")
-    title(ax, "Checking early and often creates false wins", f"No real effect in any of these {SIMS:,} simulated tests per point")
+    title(
+        ax,
+        "Checking early and often creates false wins",
+        f"No real effect in any of these {SIMS:,} simulated tests per point",
+    )
     fig.savefig(FIGURES / "peeking.png")
     plt.close(fig)
 
@@ -114,14 +132,35 @@ def main():
     fig, ax = plt.subplots(figsize=(8, 4.4))
     ax.plot([d * 100 for d in lifts], sizes, color=BLUE, lw=2, marker="o", ms=7, mec="white", mew=1.5)
     ax.scatter([LIFT * 100], [n], s=130, facecolor="none", edgecolor=INK, lw=1.5, zorder=3)
-    ax.annotate(f"This experiment\n{n:,} per group", (LIFT * 100, n), textcoords="offset points", xytext=(16, 14), color=INK, fontsize=10)
-    ax.annotate(f"{sizes[0]:,}", (lifts[0] * 100, sizes[0]), textcoords="offset points", xytext=(10, -4), color=INK, fontsize=10)
-    ax.annotate(f"{sizes[-1]:,}", (lifts[-1] * 100, sizes[-1]), textcoords="offset points", xytext=(-6, 10), ha="center", color=INK, fontsize=10)
+    ax.annotate(
+        f"This experiment\n{n:,} per group",
+        (LIFT * 100, n),
+        textcoords="offset points",
+        xytext=(16, 14),
+        color=INK,
+        fontsize=10,
+    )
+    ax.annotate(
+        f"{sizes[0]:,}", (lifts[0] * 100, sizes[0]), textcoords="offset points", xytext=(10, -4), color=INK, fontsize=10
+    )
+    ax.annotate(
+        f"{sizes[-1]:,}",
+        (lifts[-1] * 100, sizes[-1]),
+        textcoords="offset points",
+        xytext=(-6, 10),
+        ha="center",
+        color=INK,
+        fontsize=10,
+    )
     ax.set_ylim(0, sizes[0] * 1.1)
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.set_xlabel("Smallest lift worth detecting (percentage points)")
     ax.set_ylabel("Users needed per group")
-    title(ax, "Halving the effect you want to detect needs four times the users", f"Baseline conversion {BASELINE:.0%}, 5% significance, 80% power")
+    title(
+        ax,
+        "Halving the effect you want to detect needs four times the users",
+        f"Baseline conversion {BASELINE:.0%}, 5% significance, 80% power",
+    )
     fig.savefig(FIGURES / "sample_size.png")
     plt.close(fig)
 
@@ -139,7 +178,11 @@ def main():
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Relative change, treatment against control (%), with 95% interval")
-    title(ax, "Checkout redesign: conversion up, refunds unchanged", "An interval that does not cross zero is a statistically significant change")
+    title(
+        ax,
+        "Checkout redesign: conversion up, refunds unchanged",
+        "An interval that does not cross zero is a statistically significant change",
+    )
     fig.savefig(FIGURES / "results.png")
     plt.close(fig)
 

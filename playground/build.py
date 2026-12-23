@@ -1,7 +1,8 @@
 """Copy abkit and the example experiments next to the playground page (playground/site/), for Pyodide.
 
-    python playground/build.py
+python playground/build.py
 """
+
 import json
 import shutil
 from pathlib import Path

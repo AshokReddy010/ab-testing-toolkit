@@ -1,4 +1,5 @@
 """Planning: how many users an experiment needs, and how long it will run."""
+
 import math
 
 from scipy.optimize import brentq
@@ -21,10 +22,7 @@ def sample_size_proportions(baseline, mde, alpha=0.05, power=0.80, relative=Fals
     z_alpha = norm.ppf(1 - alpha / 2)
     z_beta = norm.ppf(power)
     p_bar = (p1 + p2) / 2
-    numerator = (
-        z_alpha * math.sqrt(2 * p_bar * (1 - p_bar))
-        + z_beta * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))
-    ) ** 2
+    numerator = (z_alpha * math.sqrt(2 * p_bar * (1 - p_bar)) + z_beta * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2
     return math.ceil(numerator / (p2 - p1) ** 2)
 
 
@@ -42,9 +40,7 @@ def power_proportions(baseline, treatment, n_per_group, alpha=0.05):
     z_alpha = norm.ppf(1 - alpha / 2)
     p_bar = (baseline + treatment) / 2
     se_null = math.sqrt(2 * p_bar * (1 - p_bar) / n_per_group)
-    se_alt = math.sqrt(
-        (baseline * (1 - baseline) + treatment * (1 - treatment)) / n_per_group
-    )
+    se_alt = math.sqrt((baseline * (1 - baseline) + treatment * (1 - treatment)) / n_per_group)
     diff = abs(treatment - baseline)
     return float(norm.cdf((diff - z_alpha * se_null) / se_alt))
 

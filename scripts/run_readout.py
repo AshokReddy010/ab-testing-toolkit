@@ -1,7 +1,8 @@
 """Analyse an experiment file and write the readout.
 
-    python scripts/run_readout.py data/checkout_experiment.csv "Checkout redesign"
+python scripts/run_readout.py data/checkout_experiment.csv "Checkout redesign"
 """
+
 import sys
 from pathlib import Path
 
