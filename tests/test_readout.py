@@ -14,8 +14,11 @@ def make(n, control_rate, treatment_rate, seed=0, refund_treatment=0.005, drop_t
     refund_rate = np.where(group == "treatment", refund_treatment, 0.005)
     df = pd.DataFrame(
         {
-            "group": group, "converted": converted.astype(int), "revenue": revenue,
-            "pre_revenue": pre, "refunded": (rng.random(2 * n) < refund_rate).astype(int),
+            "group": group,
+            "converted": converted.astype(int),
+            "revenue": revenue,
+            "pre_revenue": pre,
+            "refunded": (rng.random(2 * n) < refund_rate).astype(int),
         }
     )
     keep = ~((df["group"] == "treatment") & (rng.random(2 * n) < drop_treatment))

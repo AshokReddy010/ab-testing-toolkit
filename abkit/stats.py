@@ -1,4 +1,5 @@
 """Analysis: compare control and treatment on a rate or a mean."""
+
 import math
 from dataclasses import asdict, dataclass
 
@@ -58,8 +59,20 @@ def proportion_test(x_control, n_control, x_treatment, n_treatment, alpha=0.05, 
     se = math.sqrt(var_c + var_t)
     lift, lift_low, lift_high = _relative_ci(p_c, p_t, var_c, var_t, crit)
     return TestResult(
-        metric, "two-proportion z-test", int(n_control), int(n_treatment), p_c, p_t, diff,
-        diff - crit * se, diff + crit * se, lift, lift_low, lift_high, float(p_value), alpha,
+        metric,
+        "two-proportion z-test",
+        int(n_control),
+        int(n_treatment),
+        p_c,
+        p_t,
+        diff,
+        diff - crit * se,
+        diff + crit * se,
+        lift,
+        lift_low,
+        lift_high,
+        float(p_value),
+        alpha,
     )
 
 
@@ -79,8 +92,20 @@ def mean_test(control, treatment, alpha=0.05, metric="mean"):
     crit = student_t.ppf(1 - alpha / 2, dof)
     lift, lift_low, lift_high = _relative_ci(c.mean(), t.mean(), var_c, var_t, crit)
     return TestResult(
-        metric, "Welch t-test", len(c), len(t), float(c.mean()), float(t.mean()), float(diff),
-        float(diff - crit * se), float(diff + crit * se), lift, lift_low, lift_high, float(p_value), alpha,
+        metric,
+        "Welch t-test",
+        len(c),
+        len(t),
+        float(c.mean()),
+        float(t.mean()),
+        float(diff),
+        float(diff - crit * se),
+        float(diff + crit * se),
+        lift,
+        lift_low,
+        lift_high,
+        float(p_value),
+        alpha,
     )
 
 

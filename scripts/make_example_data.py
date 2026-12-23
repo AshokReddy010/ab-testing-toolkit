@@ -6,6 +6,7 @@ against the right answer.
 
     python scripts/make_example_data.py
 """
+
 import sys
 from pathlib import Path
 

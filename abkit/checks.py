@@ -1,4 +1,5 @@
 """Health checks to run before trusting any experiment result."""
+
 from dataclasses import dataclass
 
 from scipy.stats import chisquare

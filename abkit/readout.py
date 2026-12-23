@@ -1,4 +1,5 @@
 """Turn raw experiment data into a decision and a written readout."""
+
 from dataclasses import dataclass, field
 
 import pandas as pd
@@ -107,7 +108,9 @@ def analyse_experiment(
     elif guardrail_harm:
         g = guardrail_harm[0]
         decision = "Do not ship"
-        reason = f"Guardrail {g.metric.lower()} got significantly worse ({g.abs_diff:+.2%} points, p = {g.p_value:.3g})."
+        reason = (
+            f"Guardrail {g.metric.lower()} got significantly worse ({g.abs_diff:+.2%} points, p = {g.p_value:.3g})."
+        )
     elif primary_result.ci_low > 0:
         decision = "Ship"
         reason = (
